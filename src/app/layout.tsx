@@ -89,7 +89,7 @@ const jsonLd = {
   url: "https://www.eventsatartistry.com",
   logo: "https://www.eventsatartistry.com/media/images/logo/artistry-logo.svg",
   image: "https://www.eventsatartistry.com/og-image.jpg",
-  telephone: "+12129715353",
+  telephone: "+18778850705",
   email: "info@eventsatartistry.com",
   address: {
     "@type": "PostalAddress",

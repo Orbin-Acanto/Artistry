@@ -139,7 +139,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         question: "How do I schedule a tour?",
         answer:
-          "Fill out the inquiry form, email info@eventsatartistry.com or call 212.971.5353 to schedule a visit. Our Director of Sales is the first point of contact for new inquiries.",
+          "Fill out the inquiry form, email info@eventsatartistry.com or call 877.885.0705 to schedule a visit. Our Director of Sales is the first point of contact for new inquiries.",
         link: { label: "Contact the team", href: "/#contact" },
       },
       {

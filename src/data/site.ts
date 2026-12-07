@@ -13,8 +13,8 @@ export const SITE = {
     venue: "Nassau County Museum of Art",
   },
   contact: {
-    phone: "212.971.5353",
-    phoneHref: "tel:+12129715353",
+    phone: "877.885.0705",
+    phoneHref: "tel:+18778850705",
     email: "info@eventsatartistry.com",
     emailHref: "mailto:info@eventsatartistry.com",
   },
