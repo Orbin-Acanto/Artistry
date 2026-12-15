@@ -75,7 +75,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
         question: "Does Artistry host Bar and Bat Mitzvahs?",
         answer:
           "Yes, Artistry hosts Bar and Bat Mitzvahs along with Communions, Confirmations and milestone celebrations. The team works with each family on custom décor, kosher-friendly menu options and entertainment coordination.",
-        link: { label: "Social events", href: "/events/social" },
+        link: { label: "Bar and Bat Mitzvahs", href: "/events/social/bar-bat-mitzvah" },
       },
       {
         question: "Can we hold a celebration of life or memorial gathering?",
@@ -171,7 +171,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         question: "Can guests get to Artistry by train?",
         answer:
-          "Yes, take the LIRR Port Washington Branch to Roslyn Station. The venue is a short taxi or rideshare ride from the station.",
+          "Yes, take the LIRR Oyster Bay Branch to Roslyn Station. The venue is a short taxi or rideshare ride from the station.",
       },
     ],
   },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import FaqList from "@/components/ui/FaqList";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Link from "next/link";
@@ -16,23 +17,11 @@ export const metadata: Metadata = {
   }),
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqGroups.flatMap((group) =>
-    group.items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  ),
-};
-
 export default function FaqPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "FAQ", path: "/faq" }])} />
-      <JsonLd data={faqJsonLd} />
+      <JsonLd data={faqJsonLd(faqGroups.flatMap((group) => group.items))} />
       <PageHero
         label="FAQ"
         title="Questions Before You Book"
@@ -59,26 +48,7 @@ export default function FaqPage() {
                   </h2>
                   <div className="h-px flex-1 bg-primary/15" />
                 </div>
-                <div className="divide-y divide-primary/10">
-                  {group.items.map((item) => (
-                    <div key={item.question} className="py-6 md:py-8">
-                      <h3 className="font-display text-lg md:text-2xl text-primary-dark mb-3">
-                        {item.question}
-                      </h3>
-                      <p className="font-body text-sm md:text-base leading-relaxed text-charcoal/70 max-w-3xl">
-                        {item.answer}
-                      </p>
-                      {item.link && (
-                        <Link
-                          href={item.link.href}
-                          className="inline-flex mt-4 font-body text-xs tracking-widest uppercase text-primary hover:text-primary-dark transition-colors"
-                        >
-                          {item.link.label} →
-                        </Link>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                <FaqList items={group.items} />
               </div>
             ))}
           </div>

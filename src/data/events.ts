@@ -775,6 +775,8 @@ export type SocialEventType = {
   description: string;
   image: string;
   details: string;
+  /** Page with more detail on this event type */
+  href?: string;
 };
 
 export const socialEventTypes: SocialEventType[] = [
@@ -786,6 +788,7 @@ export const socialEventTypes: SocialEventType[] = [
     image: "/media/images/events/Social%20Events/IMG_2316.jpg",
     details:
       "We work closely with families from the first conversation through the final toast. Custom décor, kosher-friendly menu options, and entertainment coordination are all part of what we handle together.",
+    href: "/events/social/bar-bat-mitzvah",
   },
   {
     name: "Communions & Confirmations",

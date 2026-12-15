@@ -5,7 +5,16 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Image from "next/image";
 import Link from "next/link";
+import GuideCards from "@/components/GuideCards";
 import { eventCards } from "@/data/events";
+import {
+  holidayPartyGuide,
+  mitzvahGuide,
+  outdoorWeddingGuide,
+  showerGuide,
+  smallWeddingGuide,
+  sweet16Guide,
+} from "@/data/event-guides";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -75,6 +84,27 @@ export default function EventsPage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-primary/10 py-10 md:py-section px-6">
+        <div className="max-w-8xl mx-auto">
+          <SectionHeader
+            label="Event Guides"
+            title="Find Your Kind of Event"
+            centered
+            className="mb-10 md:mb-16"
+          />
+          <GuideCards
+            guides={[
+              smallWeddingGuide,
+              outdoorWeddingGuide,
+              holidayPartyGuide,
+              mitzvahGuide,
+              sweet16Guide,
+              showerGuide,
+            ]}
+          />
         </div>
       </section>
     </>

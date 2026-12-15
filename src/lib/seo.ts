@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { EventGuide } from "@/data/event-guides";
+import type { Faq } from "@/data/faq";
 
 type PageSeo = {
   title: string;
@@ -35,7 +37,29 @@ export function pageMetadata({ title, description, path, image }: PageSeo): Meta
   };
 }
 
+export function guideMetadata(guide: EventGuide): Metadata {
+  return pageMetadata({
+    title: guide.metaTitle,
+    description: guide.metaDescription,
+    path: guide.path,
+    image: guide.hero.image,
+  });
+}
+
 const SITE_URL = "https://www.eventsatartistry.com";
+
+// FAQPage JSON-LD built from the same items the page shows.
+export function faqJsonLd(items: Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
 
 // BreadcrumbList JSON-LD; Home is added first automatically.
 export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {

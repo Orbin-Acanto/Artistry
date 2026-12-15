@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ImageGallery from "@/components/ui/ImageGallery";
+import FaqList from "@/components/ui/FaqList";
+import GuideCards from "@/components/GuideCards";
 import Image from "next/image";
 import Link from "next/link";
 import { socialEventTypes, socialPackages, socialGallery } from "@/data/events";
+import { socialFaqs } from "@/data/event-faqs";
+import { LAWN_MAX, mitzvahGuide, showerGuide, sweet16Guide } from "@/data/event-guides";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Bar Mitzvah and Social Event Venue on Long Island | Artistry",
+    title: "Private Party Venue on Long Island | Artistry, Roslyn NY",
     description:
-      "Bar and Bat Mitzvahs, Communions, Confirmations, Sweet 16s and milestone parties at Artistry, inside Nassau County Museum of Art in Roslyn, NY.",
+      "Birthdays, anniversaries, Communions, Mitzvahs, Sweet 16s and showers at Nassau County Museum of Art in Roslyn, NY. Rooms, packages and pricing.",
     path: "/events/social",
   }),
   keywords: [
@@ -31,10 +35,11 @@ export default function SocialEventsPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Events", path: "/events" }, { name: "Social Events", path: "/events/social" }])} />
+      <JsonLd data={faqJsonLd(socialFaqs)} />
       <PageHero
         label="Social Events"
-        title="Life's Most Meaningful Moments Deserve a Setting to Match"
-        description="From sacred milestones to joyful gatherings, Artistry provides the space and the hospitality to do them justice."
+        title="Private Party Venue on Long Island"
+        description="Life's most meaningful moments deserve a setting to match."
         imageSrc="/media/images/events/Social%20Events/52161352704_f08a6f394d_h-edit_02.jpeg"
         imageAlt="Social event celebration at Artistry"
       />
@@ -46,7 +51,7 @@ export default function SocialEventsPage() {
             <SectionHeader
               label="Social Events"
               title="Every Celebration Is Personal"
-              description="Whether you are marking a religious milestone, a round birthday, or a family anniversary, our team gives each event the same care and attention. No two gatherings at Artistry are the same."
+              description={`Artistry is a private party venue on Long Island, inside Nassau County Museum of Art in Roslyn, NY. We host Bar and Bat Mitzvahs, Sweet 16s, showers, Communions, birthdays, anniversaries and retirement parties in eight indoor and outdoor spaces, for up to ${LAWN_MAX} guests.`}
               centered
             />
           </div>
@@ -81,12 +86,16 @@ export default function SocialEventsPage() {
                   <p className="font-body text-sm text-charcoal/55 leading-relaxed">
                     {type.details}
                   </p>
-                  <Link
-                    href="/#contact"
-                    className="btn-primary mt-8 inline-flex"
-                  >
-                    Inquire About {type.name}
-                  </Link>
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    <Link href="/#contact" className="btn-primary">
+                      Inquire About {type.name}
+                    </Link>
+                    {type.href && (
+                      <Link href={type.href} className="btn-outline-dark">
+                        Rooms and Details
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -94,8 +103,21 @@ export default function SocialEventsPage() {
         </div>
       </section>
 
+      {/* Party guides */}
+      <section className="bg-primary/10 py-10 md:py-section px-6">
+        <div className="max-w-8xl mx-auto">
+          <SectionHeader
+            label="Party Guides"
+            title="Start With Your Celebration"
+            description="Guest limits by room, menu ideas and straight answers for the parties we are asked about most."
+            className="mb-8 md:mb-12"
+          />
+          <GuideCards guides={[mitzvahGuide, sweet16Guide, showerGuide]} />
+        </div>
+      </section>
+
       {/* Packages */}
-      <section className="bg-primary-dark py-10 md:py-section px-6">
+      <section id="packages" className="bg-primary-dark py-10 md:py-section px-6 scroll-mt-24">
         <div className="max-w-8xl mx-auto">
           <SectionHeader
             label="Event Packages"
@@ -166,6 +188,18 @@ export default function SocialEventsPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Questions */}
+      <section className="bg-cream py-10 md:py-section px-6">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeader
+            label="Common Questions"
+            title="Private Party Questions"
+            className="mb-4 md:mb-6"
+          />
+          <FaqList items={socialFaqs} />
         </div>
       </section>
 

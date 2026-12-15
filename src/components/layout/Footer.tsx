@@ -105,8 +105,14 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: "Weddings", href: "/events/weddings" },
+                { label: "Small Weddings", href: "/events/weddings/small-weddings" },
+                { label: "Garden Weddings", href: "/events/weddings/outdoor-garden-weddings" },
                 { label: "Corporate Events", href: "/events/corporate" },
+                { label: "Holiday Parties", href: "/events/corporate/holiday-parties" },
                 { label: "Social Events", href: "/events/social" },
+                { label: "Bar and Bat Mitzvahs", href: "/events/social/bar-bat-mitzvah" },
+                { label: "Sweet 16 Parties", href: "/events/social/sweet-16" },
+                { label: "Bridal and Baby Showers", href: "/events/social/bridal-baby-showers" },
                 { label: "Celebrate Life", href: "/events/celebrate-life" },
                 { label: "Vendors", href: "/vendors" },
               ].map((link) => (

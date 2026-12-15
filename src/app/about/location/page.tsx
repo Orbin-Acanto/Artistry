@@ -119,7 +119,7 @@ export default function LocationPage() {
                 <Train size={18} className="text-primary shrink-0 mt-0.5" />
                 <p className="font-body text-base text-charcoal/80 leading-relaxed">
                   <strong className="text-charcoal/90">By Train:</strong> Take
-                  the LIRR Port Washington Branch to Roslyn Station. The venue
+                  the LIRR Oyster Bay Branch to Roslyn Station. The venue
                   is a short taxi or rideshare ride from the station.
                 </p>
               </div>

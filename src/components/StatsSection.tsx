@@ -5,7 +5,8 @@ import { motion, useInView } from "framer-motion";
 import { venueStats } from "@/data/home";
 
 function useCountUp(target: number, duration: number, active: boolean) {
-  const [count, setCount] = useState(0);
+  // Start at the real number so the server HTML does not say 0.
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
     if (!active) return;

@@ -227,6 +227,7 @@ All routes use the Next.js App Router. Every `page.tsx` exports a React Server C
 | `/events/weddings` | `app/events/weddings/page.tsx` | Wedding packages, locations, enhancements, gallery |
 | `/events/corporate` | `app/events/corporate/page.tsx` | Corporate event options and gallery |
 | `/events/social` | `app/events/social/page.tsx` | Bar/Bat Mitzvahs, Communions, Milestones |
+| `/events/weddings/*`, `/events/corporate/*`, `/events/social/*` | `app/events/<type>/<guide>/page.tsx` | Event guides: copy in `data/event-guides.ts`, layout in `components/EventGuidePage.tsx` |
 | `/events/celebrate-life` | `app/events/celebrate-life/page.tsx` | Memorial / celebration of life events |
 | `/about/history` | `app/about/history/page.tsx` | Property history timeline |
 | `/about/location` | `app/about/location/page.tsx` | Director bios and venue location gallery |
@@ -653,6 +654,12 @@ Set all variables from Section 4 in the Vercel project's Environment Variables s
 2. Create `src/app/events/<new-type>/page.tsx`
 3. Add a card to `eventsPageCards` in `events.ts`
 4. Update `navigation.ts` if needed
+
+### Add an event guide
+
+1. Add an `EventGuide` object to `src/data/event-guides.ts`
+2. Create a `page.tsx` like the existing guides, using `guideMetadata` and `EventGuidePage`
+3. Link it from its parent page, the footer, `src/app/sitemap.ts`, `sitemapSections` in `about.ts` and `public/llms.txt`
 
 ### Update contact information
 

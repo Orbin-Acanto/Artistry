@@ -52,8 +52,8 @@ export const eventHighlights = [
 
 export const venueStats = [
   { value: 40, suffix: "+", label: "Acres of Estate Grounds" },
-  { value: 500, suffix: "+", label: "Guests Accommodated" },
-  { value: 4, suffix: "", label: "Distinct Event Spaces" },
+  { value: 800, suffix: "", label: "Guests Accommodated" },
+  { value: 8, suffix: "", label: "Distinct Event Spaces" },
   { value: 100, suffix: "+", label: "Events Each Year" },
 ];
 
