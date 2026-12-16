@@ -114,6 +114,8 @@ export default function ContactSection() {
 
       data.set("page", pathname || "/");
       data.set("recaptchaToken", recaptchaToken);
+      // ?fidi_test=1 sends a FiDi CRM test that skips n8n and Zoho.
+      if (new URLSearchParams(window.location.search).get("fidi_test") === "1") data.set("_test", "1");
       if (formStartTimeRef.current) {
         data.set("formStartedAt", String(formStartTimeRef.current));
       }
