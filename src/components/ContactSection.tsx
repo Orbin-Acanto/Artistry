@@ -27,6 +27,7 @@ export default function ContactSection() {
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [attachments, setAttachments] = useState<File[]>([]);
+  const [subscribe, setSubscribe] = useState(true);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -114,6 +115,7 @@ export default function ContactSection() {
 
       data.set("page", pathname || "/");
       data.set("recaptchaToken", recaptchaToken);
+      data.set("subscribe", String(subscribe));
       // ?fidi_test=1 sends a FiDi CRM test that skips n8n and Zoho.
       if (new URLSearchParams(window.location.search).get("fidi_test") === "1") data.set("_test", "1");
       if (formStartTimeRef.current) {
@@ -402,6 +404,18 @@ export default function ContactSection() {
               )}
             </div>
           </div>
+
+          {/* Email opt in: FiDi CRM subscribes the person when it is ticked */}
+          <label className="flex items-center gap-3 mb-6 cursor-pointer font-body text-sm text-charcoal/70">
+            <input
+              type="checkbox"
+              name="subscribe"
+              checked={subscribe}
+              onChange={(e) => setSubscribe(e.target.checked)}
+              className="h-4 w-4 shrink-0 cursor-pointer accent-primary"
+            />
+            Send me news and special offers from Artistry
+          </label>
 
           {/* reCAPTCHA + Submit */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8 mb-8 items-center">
